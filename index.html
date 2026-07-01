@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satisfaction Shopper — The Dopamine E-Commerce Simulator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Application Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Container Shell simulating a premium mobile device on desktop, responsive full-screen on mobile -->
+    <div class="app-shell">
+        <!-- Mock Status Bar (like iOS/Android for native feel) -->
+        <div class="status-bar">
+            <span class="time" id="status-time">19:24</span>
+            <div class="status-icons">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-three-quarters"></i>
+            </div>
+        </div>
+
+        <!-- Search & Navigation Header -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="logo">
+                    <span class="logo-prime">satisfaction</span><span class="logo-orange">.org</span>
+                </div>
+                <div class="dopamine-meter-container" title="Your Dopamine Level">
+                    <i class="fa-solid fa-fire-flame-curved orange-glow"></i>
+                    <div class="meter-track">
+                        <div class="meter-fill" id="dopamine-fill" style="width: 50%;"></div>
+                    </div>
+                    <span class="meter-text" id="dopamine-value">50%</span>
+                </div>
+            </div>
+            <div class="search-bar-container">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon-left"></i>
+                    <input type="text" id="search-input" placeholder="Search premium items for free..." autocomplete="off">
+                    <button class="search-action-btn" id="voice-search-btn" title="Voice Search">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <button class="search-action-btn" id="visual-search-btn" title="Visual Search (Camera)">
+                        <i class="fa-solid fa-camera"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Viewport Area (Dynamic Screens) -->
+        <main class="app-main" id="main-viewport">
+            
+            <!-- VIEW: HOME SCREEN (Default) -->
+            <section class="view-screen active" id="view-home">
+                <!-- Promo Hero Banner -->
+                <div class="hero-banner">
+                    <div class="hero-content">
+                        <span class="badge">Dopamine Rush Day</span>
+                        <h2>100% OFF EVERYTHING</h2>
+                        <p>Placing orders has never felt this satisfying. Zero cost. Instant fulfillment simulation.</p>
+                        <div class="floating-bubble">Satisfy Your Urges Now</div>
+                    </div>
+                </div>
+
+                <!-- Horizontal Categories -->
+                <div class="section-title">
+                    <h3>Explore Premium Categories</h3>
+                </div>
+                <div class="categories-scroll">
+                    <div class="category-chip active" data-category="all">
+                        <i class="fa-solid fa-border-all"></i> All Items
+                    </div>
+                    <div class="category-chip" data-category="wearables">
+                        <i class="fa-solid fa-glasses"></i> Wearables
+                    </div>
+                    <div class="category-chip" data-category="living">
+                        <i class="fa-solid fa-couch"></i> Living Space
+                    </div>
+                    <div class="category-chip" data-category="hitech">
+                        <i class="fa-solid fa-bolt"></i> High-Tech
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="section-title">
+                    <h3>Trending Pleasures</h3>
+                    <span class="subtitle">Guaranteed satisfaction on click</span>
+                </div>
+                <div class="products-grid" id="products-container">
+                    <!-- Products dynamically loaded by app.js -->
+                </div>
+            </section>
+
+            <!-- VIEW: PRODUCT DETAIL SCREEN -->
+            <section class="view-screen" id="view-product-detail">
+                <!-- Back Button -->
+                <button class="back-btn" id="detail-back-btn">
+                    <i class="fa-solid fa-chevron-left"></i> Back to Shopping
+                </button>
+                <div class="product-detail-layout" id="product-detail-container">
+                    <!-- Loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- VIEW: CART SCREEN -->
+            <section class="view-screen" id="view-cart">
+                <div class="section-title">
+                    <h2>Your Gratification Cart</h2>
+                </div>
+                <div class="cart-layout">
+                    <div class="cart-items-list" id="cart-items-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                    <div class="cart-summary-card" id="cart-summary-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: ORDERS SCREEN -->
+            <section class="view-screen" id="view-orders">
+                <div class="section-title">
+                    <h2>Simulated Delivery Hub</h2>
+                </div>
+                <div class="orders-layout" id="orders-container">
+                    <!-- Placed orders and their rapid delivery timeline trackers -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Tabs Navigation Bar -->
+        <nav class="app-nav">
+            <button class="nav-tab active" data-target="view-home">
+                <i class="fa-solid fa-house"></i>
+                <span>Shop</span>
+            </button>
+            <button class="nav-tab" data-target="view-cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge-container">
+                    Cart
+                    <span class="badge-count" id="cart-count">0</span>
+                </span>
+            </button>
+            <button class="nav-tab" data-target="view-orders">
+                <i class="fa-solid fa-box-open"></i>
+                <span>Orders</span>
+            </button>
+            <button class="nav-tab" id="open-rufus-tab">
+                <div class="rufus-nav-indicator">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <span>Rufus AI</span>
+            </button>
+        </nav>
+
+        <!-- FLOATING OVERLAY: Rufus AI Assistant Chat Drawer -->
+        <div class="rufus-drawer" id="rufus-assistant">
+            <div class="rufus-header">
+                <div class="rufus-header-left">
+                    <div class="rufus-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div>
+                        <h4>Rufus AI</h4>
+                        <span class="rufus-tagline">Shopping Enabler & Dopamine Advisor</span>
+                    </div>
+                </div>
+                <button class="rufus-close-btn" id="rufus-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="rufus-messages" id="rufus-chat-messages">
+                <!-- Welcome messages -->
+                <div class="chat-bubble bot">
+                    Hi! I'm Rufus, your shopping enabler. I'm here to answer product questions, validate your shopping choices, and remind you that you deserve to buy everything on this list. Since everything is 100% free, why hesitate? 🛍️✨
+                </div>
+            </div>
+            <div class="rufus-suggestions" id="rufus-suggestions-container">
+                <!-- Smart suggest chips -->
+                <button class="suggest-chip">Should I buy the Quantum Watch?</button>
+                <button class="suggest-chip">Is everything really free?</button>
+                <button class="suggest-chip">Give me shopping validation!</button>
+            </div>
+            <div class="rufus-input-area">
+                <input type="text" id="rufus-user-input" placeholder="Ask Rufus anything..." autocomplete="off">
+                <button id="rufus-send-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- FULLSCREEN OVERLAY: Visual Search / Camera Scanning -->
+        <div class="overlay-modal" id="modal-visual-search">
+            <div class="modal-header">
+                <h3>Visual Product Scanner</h3>
+                <button class="close-modal-btn" id="close-visual-search">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="camera-scan-container">
+                <video id="visual-search-video" autoplay playsinline muted class="camera-preview"></video>
+                <div class="scanner-fallback" id="visual-search-fallback">
+                    <i class="fa-solid fa-image-portrait placeholder-icon"></i>
+                    <p>Camera permission needed or loading...</p>
+                    <label class="custom-file-upload">
+                        <input type="file" id="visual-file-upload" accept="image/*">
+                        <i class="fa-solid fa-upload"></i> Upload Image to Scan
+                    </label>
+                </div>
+                <div class="scanning-laser"></div>
+                <div class="scanner-overlay-ui">
+                    <p class="scan-instruction">Point camera at any object or upload an image to match with a free premium item!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FULLSCREEN OVERLAY: Voice Search Listening -->
+        <div class="overlay-modal center-modal" id="modal-voice-search">
+            <div class="voice-search-card">
+                <div class="pulse-ring-container">
+                    <div class="pulse-ring ring-1"></div>
+                    <div class="pulse-ring ring-2"></div>
+                    <div class="pulse-ring ring-3"></div>
+                    <i class="fa-solid fa-microphone mic-pulse-icon"></i>
+                </div>
+                <h3 id="voice-status">Listening for desires...</h3>
+                <p class="voice-transcription" id="voice-transcript">"Try saying 'hoverboard' or 'show me luxury watches'"</p>
+                <button class="voice-cancel-btn" id="close-voice-search">Cancel</button>
+            </div>
+        </div>
+
+        <!-- FULLSCREEN OVERLAY: Virtual Try-On & View in Room AR Interface -->
+        <div class="overlay-modal" id="modal-ar-viewer">
+            <div class="modal-header">
+                <h3 id="ar-title">AR View in Room</h3>
+                <button class="close-modal-btn" id="close-ar-viewer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="ar-viewport-container">
+                <!-- Camera Video Stream -->
+                <video id="ar-video" autoplay playsinline muted class="camera-preview"></video>
+                
+                <!-- Mock fallback background if no camera -->
+                <div class="ar-fallback-bg" id="ar-fallback">
+                    <div class="fallback-room-visualizer" id="ar-fallback-room">
+                        <!-- Simulated room space -->
+                    </div>
+                </div>
+
+                <!-- Drag-and-Drop AR Overlay Element -->
+                <div class="ar-draggable-overlay" id="ar-overlay-element">
+                    <img src="" id="ar-overlay-img" alt="AR Overlay">
+                    <div class="ar-controls">
+                        <button class="ar-scale-btn" id="ar-scale-up" title="Scale Up"><i class="fa-solid fa-plus"></i></button>
+                        <button class="ar-rotate-btn" id="ar-rotate" title="Rotate"><i class="fa-solid fa-rotate-right"></i></button>
+                        <button class="ar-scale-btn" id="ar-scale-down" title="Scale Down"><i class="fa-solid fa-minus"></i></button>
+                    </div>
+                </div>
+
+                <div class="ar-hud">
+                    <p class="ar-hint"><i class="fa-solid fa-arrows-up-down-left-right"></i> Drag item to position. Use buttons to scale and rotate.</p>
+                    <button class="ar-snapshot-btn" id="ar-snapshot" title="Capture Satisfaction">
+                        <i class="fa-solid fa-camera"></i> Snapshot
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FULLSCREEN OVERLAY: Checkout Modal -->
+        <div class="overlay-modal" id="modal-checkout">
+            <div class="modal-header">
+                <h3>Satisfaction Checkout</h3>
+                <button class="close-modal-btn" id="close-checkout">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="checkout-scroll-container">
+                <div class="checkout-card">
+                    <h4><i class="fa-solid fa-truck-fast"></i> Shipping Details</h4>
+                    <p class="checkout-detail-line"><strong>Recipient:</strong> Gratified Customer</p>
+                    <p class="checkout-detail-line"><strong>Method:</strong> Dopamine Instant Portal Delivery</p>
+                    <p class="checkout-detail-line"><strong>Eta:</strong> Less than 20 seconds!</p>
+                </div>
+                
+                <div class="checkout-card">
+                    <h4><i class="fa-solid fa-credit-card"></i> Payment Method</h4>
+                    <p class="checkout-detail-line"><strong>Card:</strong> 🌟 Dopamine Express Premium (Free)</p>
+                    <p class="checkout-detail-line"><strong>Status:</strong> Pre-Approved & Unlimited</p>
+                </div>
+
+                <div class="checkout-card">
+                    <h4><i class="fa-solid fa-receipt"></i> Order Summary</h4>
+                    <div id="checkout-summary-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                    <div class="checkout-totals">
+                        <div class="totals-row">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">$0.00</span>
+                        </div>
+                        <div class="totals-row">
+                            <span>Dopamine Shipping</span>
+                            <span class="free-text">FREE</span>
+                        </div>
+                        <div class="totals-row total-highlight">
+                            <span>Satisfaction Total</span>
+                            <span>$0.00</span>
+                        </div>
+                        <p class="savings-note" id="checkout-savings">You save: $12,499.00!</p>
+                    </div>
+                </div>
+
+                <div class="checkout-action-zone">
+                    <button class="swipe-buy-btn" id="swipe-buy-button">
+                        <div class="swipe-handle">
+                            <i class="fa-solid fa-angles-right"></i>
+                        </div>
+                        <span class="swipe-text">Swipe to Place Free Order</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FULLSCREEN OVERLAY: Order Placed Celebration Confetti Canvas -->
+        <div class="celebration-overlay" id="celebration-screen">
+            <canvas id="confetti-canvas"></canvas>
+            <div class="celebration-message-card">
+                <div class="success-checkmark">
+                    <div class="check-icon">
+                        <span class="icon-line line-tip"></span>
+                        <span class="icon-line line-long"></span>
+                        <div class="icon-circle"></div>
+                        <div class="icon-fix"></div>
+                    </div>
+                </div>
+                <h2>Order Placed Successfully!</h2>
+                <p>Your dopamine centers should now be active.</p>
+                <div class="dopamine-bonus-alert">
+                    <i class="fa-solid fa-circle-check"></i> +100% Instant Satisfaction
+                </div>
+                <p class="delivery-starts-in">Starting Delivery Simulation in 2s...</p>
+                <button class="dismiss-celebration-btn" id="dismiss-celebration">View Package Tracker</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Snapshot Flash Overlay -->
+    <div class="flash-overlay" id="flash-effect"></div>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
